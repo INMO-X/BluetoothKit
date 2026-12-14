@@ -277,10 +277,10 @@ public enum BluetoothLogger {
   public static var sink: (Swift::String) -> Swift::Void
   public static var productType: Swift::String
   public static func updateProductType(_ productType: Swift::String)
+  public static func data(direction: BluetoothKit::BluetoothLogger.BluetoothKit::Direction, peripheral: Foundation::UUID, data: Foundation::Data, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
   public static func info(_ msg: @autoclosure () -> Swift::String, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
   public static func warn(_ msg: @autoclosure () -> Swift::String, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
   public static func error(_ msg: @autoclosure () -> Swift::String, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
-  public static func data(direction: BluetoothKit::BluetoothLogger.BluetoothKit::Direction, peripheral: Foundation::UUID, data: Foundation::Data, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
 }
 @objc @_inheritsConvenienceInitializers final public class BluetoothManager : ObjectiveC::NSObject, BluetoothKit::BluetoothManagerProtocol {
   final public var bluetoothState: RxSwift::Observable<CoreBluetooth::CBManagerState> {

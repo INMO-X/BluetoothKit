@@ -14,51 +14,51 @@
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		H2aU1/9zaP6iLKsxPHMLLFl7Ahs=
+		GkQw45cRHEMzu0JsErOdKXqa49U=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<data>
-		Zjk/SQ6gZwmHSndwPjfpuDWNGj0=
+		W/jBQ0zFzyFDAtme7wdSB3DKZ3A=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		I4JfMJU+O2T6B3a9mNlh1UNRjZM=
+		ctkVcpFN7nxC+K9/nrFHWdXMJu4=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		KFGXv7rCuV2lUk5iVawhBlV4Kak=
+		S1cmmVZq3DuOnIf2CMEQpHK1en4=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		VnkJBA9KKCiTt4L0q42q/NpdlkM=
+		yWyjJtYp3pBlHVcP/NOOGv1398s=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		KFGXv7rCuV2lUk5iVawhBlV4Kak=
+		S1cmmVZq3DuOnIf2CMEQpHK1en4=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		8JtVFQ9eZNLCSFmZTiV1u0HOFu4=
+		3wDDlUAzVPSoOm+aAkhXR5XrM5I=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		I4JfMJU+O2T6B3a9mNlh1UNRjZM=
+		ctkVcpFN7nxC+K9/nrFHWdXMJu4=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		vI2EPUUA7F54r6B2W2gjsjYohPo=
+		/wkAeCCXeyD8iCt6m49fVCcnoLY=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		NhDesn0abr1/QEubobE9xkz9u6U=
+		uzTBHm/AUBujX4jikVv40YBX+LQ=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		vI2EPUUA7F54r6B2W2gjsjYohPo=
+		/wkAeCCXeyD8iCt6m49fVCcnoLY=
 		</data>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		KuQpJfS2YurvDAcKLYoX6fMYs0k=
+		LYiBROXGj5xqV+x7Ad115XlcjH8=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -78,84 +78,84 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Ay/bzjjkIc/cEPR+tfMFL1/yQjqJzBlN6VFR+HQmT38=
+			8/B4x9HhWuK9ar/lpYBeYBdAQFgHXwh88nV9dobd/s0=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9FNGUPaw6WbAFdYdx96coyJvnWiuheyuXfkgq0dN+Ig=
+			oStvo3I7BUhso/d2wxbWV96di2KrF5nqOVM2BxdNPJ0=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9VvU+ZATvDbZzmtuSqLQ0074PkDp8fFD+rYVh9LVm4o=
+			ADG2NZZqV6PzshKuv/dhIrPldcI8IAgXNRyz6cVfvXk=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lb/hl7AOiA6A6tiWuszCX2iCIUL1BdeM3S/u78xYa7c=
+			e3aIkKzvRy23wTuP8PnR6EeGDvcXVaGjGpjSDayn6kE=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			K8D8l8OwslN+6Ta5JdfgMKtwPZdbc31mmXL9Z0cECWk=
+			tFvvjQvc04P+RaPHLg7+kSKLuLemACYn4p1j/TDBIBU=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lb/hl7AOiA6A6tiWuszCX2iCIUL1BdeM3S/u78xYa7c=
+			e3aIkKzvRy23wTuP8PnR6EeGDvcXVaGjGpjSDayn6kE=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			S9KQYAoOgP4qFwQiCcud0rZFrtgPFM0oqUhV9voxSas=
+			56MyN4ZJ4o2KozJHFXXBcMVPiPX//YzOey8f8J2MY5M=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			9VvU+ZATvDbZzmtuSqLQ0074PkDp8fFD+rYVh9LVm4o=
+			ADG2NZZqV6PzshKuv/dhIrPldcI8IAgXNRyz6cVfvXk=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sGQHut3AmyLu6yoji2+nV/qJvQIEvEYj9lo0RC3/xG4=
+			fiuFdAIEEfBPfpz8UoQ0sPsyr36RHdjhg/bTagwc76M=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6UdF+ogujhEEkjRN0SD8Gw9+kGvzXET9BCRas/HUbRA=
+			ANwdvlshZqPIvdscRtgFP0b2uOymnEpsnkUhsH24B8I=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			sGQHut3AmyLu6yoji2+nV/qJvQIEvEYj9lo0RC3/xG4=
+			fiuFdAIEEfBPfpz8UoQ0sPsyr36RHdjhg/bTagwc76M=
 			</data>
 		</dict>
 		<key>Modules/BluetoothKit.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			icWZqfxQ/q0FDA8udFZ3c/qAcSkF0661gsjk6jrQzXQ=
+			0cPltnl0wKd+0bz9A8ovRw+DJdq7cGAN+Q5/Rx7tpiQ=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

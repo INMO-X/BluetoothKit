@@ -295,10 +295,10 @@ public enum BluetoothLogger {
   public static var sink: (Swift::String) -> Swift::Void
   public static var productType: Swift::String
   public static func updateProductType(_ productType: Swift::String)
+  public static func data(direction: BluetoothKit::BluetoothLogger.BluetoothKit::Direction, peripheral: Foundation::UUID, data: Foundation::Data, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
   public static func info(_ msg: @autoclosure () -> Swift::String, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
   public static func warn(_ msg: @autoclosure () -> Swift::String, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
   public static func error(_ msg: @autoclosure () -> Swift::String, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
-  public static func data(direction: BluetoothKit::BluetoothLogger.BluetoothKit::Direction, peripheral: Foundation::UUID, data: Foundation::Data, function: Swift::String = #function, file: Swift::StaticString = #fileID, line: Swift::UInt = #line)
 }
 @objc @_inheritsConvenienceInitializers final public class BluetoothManager : ObjectiveC::NSObject, BluetoothKit::BluetoothManagerProtocol {
   final public var bluetoothState: RxSwift::Observable<CoreBluetooth::CBManagerState> {
@@ -1602,6 +1602,7 @@ final public class C110Device : BluetoothKit::BaseReducerDevice {
     get
   }
   final public func reportUnimportedCount(_ count: Swift::Int)
+  final public func applyVideoOrientation(_ orientation: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation)
   override final public func reduce(current: any BluetoothKit::DeviceState, event: any BluetoothKit::DeviceEvent) -> any BluetoothKit::DeviceState
   @objc deinit
 }
@@ -1690,6 +1691,9 @@ public enum C110DeviceCommand : BluetoothKit::DeviceCommand {
   case respSetVideoDuration
   case reqGetVideoDuration
   case respGetVideoDuration(_: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Duration?)
+  case reqSetVideoOrientation(_: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation)
+  case respSetVideoOrientation
+  case notifyVideoOrientation(_: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation?)
   case reqSetVideoResolution(_: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Resolution)
   case respSetVideoResolution
   case reqGetVideoResolution
@@ -1730,6 +1734,10 @@ public enum C110DeviceCommand : BluetoothKit::DeviceCommand {
   case respSetTPTapControl
   case reqGetTPTapControl
   case respGetTPTapControl(_: BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl)
+  case reqSetPowerSingle(_: BluetoothKit::C110DeviceState.BluetoothKit::PowerSingleAction)
+  case respSetPowerSingle
+  case reqGetPowerSingle
+  case respGetPowerSingle(_: BluetoothKit::C110DeviceState.BluetoothKit::PowerSingleAction)
   case reqFindDevice(_: Swift::Bool, rightStart: Swift::Bool)
   case notifyFindDeviceStop(_: Swift::Bool)
   case notifyAIDialogue(_: Swift::Bool)
@@ -1975,6 +1983,23 @@ extension BluetoothKit::C110DeviceState {
         get
       }
     }
+    public enum Orientation : Swift::UInt8, Swift::CaseIterable {
+      case landscape
+      case portrait
+      public static let `default`: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation
+      public var value: Swift::String {
+        get
+      }
+      public init?(rawValue: Swift::UInt8)
+      public typealias AllCases = [BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation]
+      public typealias RawValue = Swift::UInt8
+      nonisolated public static var allCases: [BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation] {
+        get
+      }
+      public var rawValue: Swift::UInt8 {
+        get
+      }
+    }
     public enum Resolution : Swift::UInt8, Swift::CaseIterable {
       case r2080x1560
       case r3840x2160
@@ -1999,6 +2024,7 @@ extension BluetoothKit::C110DeviceState {
     public enum Encoder : Swift::UInt8, Swift::CaseIterable {
       case h264
       case h265
+      public static let `default`: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Encoder
       public init?(rawValue: Swift::UInt8)
       public typealias AllCases = [BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Encoder]
       public typealias RawValue = Swift::UInt8
@@ -2010,6 +2036,7 @@ extension BluetoothKit::C110DeviceState {
       }
     }
     public var duration: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Duration
+    public var orientation: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation
     public var resolution: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Resolution
     public var encoder: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Encoder
     public static func == (a: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings, b: BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings) -> Swift::Bool
@@ -2074,6 +2101,17 @@ extension BluetoothKit::C110DeviceState {
     public static func parse(_ payload: Foundation::Data) -> BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl?
     public func encode() -> Foundation::Data
     public static func == (a: BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl, b: BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl) -> Swift::Bool
+  }
+  public enum PowerSingleAction : Swift::UInt8, Swift::Equatable {
+    case wakeAI
+    case wakePhone
+    public static func parse(_ payload: Foundation::Data) -> BluetoothKit::C110DeviceState.BluetoothKit::PowerSingleAction?
+    public func encode() -> Foundation::Data
+    public init?(rawValue: Swift::UInt8)
+    public typealias RawValue = Swift::UInt8
+    public var rawValue: Swift::UInt8 {
+      get
+    }
   }
   public enum KeyEventID : Swift::UInt8, Swift::CaseIterable {
     case buttonSingle
@@ -2219,6 +2257,7 @@ public struct C110DeviceState : BluetoothKit::DeviceState, Swift::Equatable {
   public var keyMappings: [BluetoothKit::C110KeyFuncMap]?
   public var tpSlideControl: BluetoothKit::C110DeviceState.BluetoothKit::TPSlideControl?
   public var tpTapControl: BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl?
+  public var powerSingleAction: BluetoothKit::C110DeviceState.BluetoothKit::PowerSingleAction?
   public var glassesLanguage: BluetoothKit::C110DeviceState.BluetoothKit::GlassesLanguage?
   public var wifiConnected: Swift::Bool?
   public var wifiIP: Swift::String?
@@ -2235,6 +2274,21 @@ public struct C110DeviceState : BluetoothKit::DeviceState, Swift::Equatable {
   public var voiceWakeMask: Swift::UInt32?
   public init()
   public static func == (a: BluetoothKit::C110DeviceState, b: BluetoothKit::C110DeviceState) -> Swift::Bool
+}
+public struct C110Advertisement : Swift::Equatable {
+  public static let modelName: Swift::String
+  public static let modelNameLength: Swift::Int
+  public static let boardSNLength: Swift::Int
+  public static let bleAddressLength: Swift::Int
+  public static let bleConnectLength: Swift::Int
+  public static let legacyManufacturerCID: Swift::UInt16
+  public let model: Swift::String?
+  public let boardSN: Swift::String?
+  public let bleAddress: Swift::String?
+  public let isBLEConnected: Swift::Bool?
+  public let isLegacyManufacturer: Swift::Bool
+  public static func parse(_ peripheral: BluetoothKit::BluetoothPeripheral) -> BluetoothKit::C110Advertisement?
+  public static func == (a: BluetoothKit::C110Advertisement, b: BluetoothKit::C110Advertisement) -> Swift::Bool
 }
 public struct C110ManufacturerFilter : BluetoothKit::DeviceFilter {
   public let minRSSI: Swift::Int
@@ -3651,6 +3705,9 @@ extension BluetoothKit::C110DeviceState.BluetoothKit::OTAFirmwareInfo.BluetoothK
 extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Duration : Swift::Equatable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Duration : Swift::Hashable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Duration : Swift::RawRepresentable {}
+extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation : Swift::Equatable {}
+extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation : Swift::Hashable {}
+extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Orientation : Swift::RawRepresentable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Resolution : Swift::Equatable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Resolution : Swift::Hashable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::VideoSettings.BluetoothKit::Resolution : Swift::RawRepresentable {}
@@ -3664,6 +3721,8 @@ extension BluetoothKit::C110DeviceState.BluetoothKit::TPSlideControl.BluetoothKi
 extension BluetoothKit::C110DeviceState.BluetoothKit::TPSlideControl.BluetoothKit::VolumeAction : Swift::RawRepresentable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl.BluetoothKit::CallAction : Swift::Hashable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::TPTapControl.BluetoothKit::CallAction : Swift::RawRepresentable {}
+extension BluetoothKit::C110DeviceState.BluetoothKit::PowerSingleAction : Swift::Hashable {}
+extension BluetoothKit::C110DeviceState.BluetoothKit::PowerSingleAction : Swift::RawRepresentable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::KeyEventID : Swift::Equatable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::KeyEventID : Swift::Hashable {}
 extension BluetoothKit::C110DeviceState.BluetoothKit::KeyEventID : Swift::RawRepresentable {}
